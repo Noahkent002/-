@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Please Wait...</title>
+    <style>
+        body { background: #001a1a; color: white; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { text-align: center; background: #002b2b; padding: 30px; border-radius: 20px; width: 90%; max-width: 400px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .brand { font-size: 24px; font-weight: bold; color: #00ff88; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 2px; }
+        .timer-circle { width: 130px; height: 130px; border: 6px solid #00ff88; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 20px auto; font-size: 45px; font-weight: bold; color: #00ff88; }
+        button { background: #00ff88; color: #002b2b; border: none; padding: 18px 30px; border-radius: 12px; font-size: 18px; font-weight: bold; cursor: pointer; width: 100%; transition: 0.3s; }
+        button:disabled { background: #444; color: #888; cursor: not-allowed; }
+        #step-text { color: #aaa; margin-bottom: 10px; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="brand">PROFITLINK</div>
+        <div id="step-text">Loading...</div>
+        <div class="timer-circle" id="seconds">10</div>
+        <button id="next-btn" disabled>PLEASE WAIT...</button>
+    </div>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        let settings = {
+            waitTime: parseInt(urlParams.get('time')) || 10,
+            totalSteps: parseInt(urlParams.get('steps')) || 1,
+            currentStep: 1,
+            targetUrl: urlParams.get('url') || "https://google.com"
+        };
+        let timeLeft = settings.waitTime;
+        const secondsEl = document.getElementById('seconds');
+        const btn = document.getElementById('next-btn');
+        const stepText = document.getElementById('step-text');
+
+        function startCountdown() {
+            stepText.innerText = `Step ${settings.currentStep} of ${settings.totalSteps}`;
+            const timer = setInterval(() => {
+                timeLeft--;
+                secondsEl.innerText = timeLeft > 0 ? timeLeft : 0;
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    btn.disabled = false;
+                    btn.innerText = (settings.currentStep < settings.totalSteps) ? "CONTINUE" : "GET LINK";
+                }
+            }, 1000);
+        }
+
+        btn.onclick = () => {
+            if (settings.currentStep < settings.totalSteps) {
+                settings.currentStep++;
+                timeLeft = settings.waitTime;
+                btn.disabled = true;
+                btn.innerText = "PLEASE WAIT...";
+                startCountdown();
+            } else {
+                // ลิงก์โฆษณา Monetag ของคุณ
+                window.open("https://otieu.com/4/10398279", "_blank"); 
+                window.location.href = settings.targetUrl;
+            }
+        };
+        startCountdown();
+    </script>
+</body>
+</html>
